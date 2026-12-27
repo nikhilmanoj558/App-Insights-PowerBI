@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1420.3616394153598,
+            "y": 25
+          },
+          "nodeIndex": "Metrics",
+          "nodeLineageTag": "6b0a29a5-2a9a-429b-bac4-67af7a0b77f2",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.18475118062986,
+            "y": -24.999999999999972
+          },
+          "nodeIndex": "Apps",
+          "nodeLineageTag": "b4b0bcda-1582-476f-949b-041c867c1dd4",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.36163941536,
+            "y": 74.324992632435027
+          },
+          "nodeIndex": "DimApp",
+          "nodeLineageTag": "d3363aed-c05a-4b3a-bbd7-77b5c659afb7",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 54.065109177341668
+          },
+          "nodeIndex": "DimCategory",
+          "nodeLineageTag": "6ca285ec-6750-467a-b390-6d8f5e295295",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1186.3616394153598,
+            "y": 61
+          },
+          "nodeIndex": "DimReviewApp",
+          "nodeLineageTag": "38985437-8402-464b-bbcf-c9ad08e7e683",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 902.36163941535983,
+            "y": -11
+          },
+          "nodeIndex": "Reviews",
+          "nodeLineageTag": "bd26b1a1-8257-49e6-84a5-19e2872e6ede",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

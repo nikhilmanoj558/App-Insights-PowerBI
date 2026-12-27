@@ -1,0 +1,72 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "Average_subjectivity_by_sentiment",
+  "position": {
+    "x": 960,
+    "y": 192,
+    "z": 3880,
+    "width": 296,
+    "height": 464,
+    "tabOrder": 3880
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Reviews"
+                    }
+                  },
+                  "Property": "Sentiment"
+                }
+              },
+              "queryRef": "Reviews.Sentiment",
+              "active": true,
+              "nativeQueryRef": "Sentiment"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metrics"
+                    }
+                  },
+                  "Property": "Average Sentiment Subjectivity"
+                }
+              },
+              "queryRef": "Metrics.Average Sentiment Subjectivity",
+              "nativeQueryRef": "Average Sentiment Subjectivity"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Average subjectivity by sentiment'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

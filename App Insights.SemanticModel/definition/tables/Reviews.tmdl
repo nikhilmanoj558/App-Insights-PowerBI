@@ -1,0 +1,70 @@
+table Reviews
+	lineageTag: 2ef4501d-139e-42c7-a5e3-2f56acfff60e
+
+	column App
+		dataType: string
+		isHidden
+		lineageTag: 581920c6-0d56-4c9b-a7a8-df703372ce50
+		summarizeBy: none
+		sourceColumn: App
+
+	column AppKey
+		dataType: string
+		isHidden
+		lineageTag: f149886a-382f-415f-8972-7e20a297e64c
+		summarizeBy: none
+		sourceColumn: AppKey
+
+	column Translated_Review
+		dataType: string
+		isHidden
+		lineageTag: ae675fdf-435e-4e32-be9a-93f6b9d8051c
+		summarizeBy: none
+		sourceColumn: Translated_Review
+
+	column Sentiment
+		dataType: string
+		lineageTag: ac419b22-aaa1-46d3-b795-d6fdb9fc2745
+		summarizeBy: none
+		sourceColumn: Sentiment
+
+	column Sentiment_Polarity
+		dataType: double
+		lineageTag: 59c17ac3-93f5-4073-8c6e-5bd312a29831
+		summarizeBy: none
+		sourceColumn: Sentiment_Polarity
+
+	column Sentiment_Subjectivity
+		dataType: double
+		lineageTag: 6586dcfa-b77b-4864-8e08-8a7f74f4daa2
+		summarizeBy: none
+		sourceColumn: Sentiment_Subjectivity
+
+	column PolarityBand
+		dataType: string
+		lineageTag: ed8e63e3-32dd-4514-b6e5-8b3be2844205
+		summarizeBy: none
+		sourceColumn: PolarityBand
+		sortByColumn: PolarityBandSort
+
+	column PolarityBandSort
+		dataType: int64
+		isHidden
+		lineageTag: 1757870c-52f5-4a67-8cac-254c6d1a69a4
+		summarizeBy: none
+		sourceColumn: PolarityBandSort
+
+	partition Import = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "/data/processed/googleplaystore_reviews_clean.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"App", type text}, {"Translated_Review", type text}, {"Sentiment", type text}, {"Sentiment_Polarity", type number}, {"Sentiment_Subjectivity", type number}}, "en-US"),
+				    CleanText = Table.TransformColumns(Types, {{"Translated_Review", each if _ = null then null else Text.Trim(_), type text}, {"Sentiment", each if _ = null then null else Text.Proper(Text.Trim(_)), type text}}),
+				    AppKey = Table.AddColumn(CleanText, "AppKey", each Text.Upper(Text.Trim([App])), type text),
+				    PolarityBand = Table.AddColumn(AppKey, "PolarityBand", each if [Sentiment_Polarity] = null then "Unknown" else if [Sentiment_Polarity] <= -0.5 then "Strong negative" else if [Sentiment_Polarity] < 0 then "Negative" else if [Sentiment_Polarity] = 0 then "Neutral" else if [Sentiment_Polarity] < 0.5 then "Positive" else "Strong positive", type text),
+				    PolarityBandSort = Table.AddColumn(PolarityBand, "PolarityBandSort", each if [PolarityBand] = "Strong negative" then 1 else if [PolarityBand] = "Negative" then 2 else if [PolarityBand] = "Neutral" then 3 else if [PolarityBand] = "Positive" then 4 else if [PolarityBand] = "Strong positive" then 5 else 0, Int64.Type)
+				in
+				    PolarityBandSort
+

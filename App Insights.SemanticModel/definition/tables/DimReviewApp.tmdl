@@ -1,0 +1,27 @@
+table DimReviewApp
+	lineageTag: 2f6690f3-77c6-4e17-837e-a6305b072f8d
+
+	column App
+		dataType: string
+		lineageTag: 3599e8d3-2016-42e3-b1fb-4cedf36bd816
+		summarizeBy: none
+		sourceColumn: App
+
+	column AppKey
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 868b4c73-65b4-402b-9b7e-6fb3b99ae469
+		summarizeBy: none
+		sourceColumn: AppKey
+
+	partition Import = m
+		mode: import
+		source =
+				let
+				    ReviewsOnly = Table.SelectColumns(Reviews, {"App", "AppKey"}),
+				    Grouped = Table.Group(ReviewsOnly, {"AppKey"}, {{"App", each List.Min([App]), type text}}),
+				    Sorted = Table.Sort(Grouped, {{"App", Order.Ascending}})
+				in
+				    Sorted
+

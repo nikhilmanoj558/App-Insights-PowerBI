@@ -1,0 +1,15 @@
+# Power BI Desktop local state
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/unappliedChanges.json
+**/.pbi/editorSettings.json
+*.pbix
+*.pbit
+*.lock
+
+# Python and local safety copies
+__pycache__/
+*.py[cod]
+.venv/
+backups/
+.DS_Store

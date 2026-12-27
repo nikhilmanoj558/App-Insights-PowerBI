@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "KPI_Negative_Count",
+  "position": {
+    "x": 224,
+    "y": 104,
+    "z": 2264,
+    "width": 192,
+    "height": 72,
+    "tabOrder": 2264
+  },
+  "visual": {
+    "visualType": "card",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metrics"
+                    }
+                  },
+                  "Property": "Negative Review Count"
+                }
+              },
+              "queryRef": "Metrics.Negative Review Count",
+              "nativeQueryRef": "Negative Review Count"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Negative reviews'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

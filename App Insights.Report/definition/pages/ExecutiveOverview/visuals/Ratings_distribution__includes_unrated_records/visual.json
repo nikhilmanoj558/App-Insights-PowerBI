@@ -1,0 +1,72 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "Ratings_distribution__includes_unrated_records",
+  "position": {
+    "x": 584,
+    "y": 232,
+    "z": 3904,
+    "width": 336,
+    "height": 220,
+    "tabOrder": 3904
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Apps"
+                    }
+                  },
+                  "Property": "RatingBand"
+                }
+              },
+              "queryRef": "Apps.RatingBand",
+              "active": true,
+              "nativeQueryRef": "RatingBand"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metrics"
+                    }
+                  },
+                  "Property": "App Records"
+                }
+              },
+              "queryRef": "Metrics.App Records",
+              "nativeQueryRef": "App Records"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ratings distribution | includes unrated records'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

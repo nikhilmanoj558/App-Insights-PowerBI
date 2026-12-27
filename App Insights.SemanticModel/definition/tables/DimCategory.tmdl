@@ -1,0 +1,19 @@
+table DimCategory
+	lineageTag: a89a64f5-a70a-4b49-9b4d-5d8dd0f422b2
+
+	column Category
+		dataType: string
+		isKey
+		lineageTag: c02c8365-7ade-4a09-a41a-6b103d31b1f6
+		summarizeBy: none
+		sourceColumn: Category
+
+	partition Import = m
+		mode: import
+		source =
+				let
+				    Categories = Table.Distinct(Table.SelectColumns(Apps, {"Category"})),
+				    Sorted = Table.Sort(Categories, {{"Category", Order.Ascending}})
+				in
+				    Sorted
+

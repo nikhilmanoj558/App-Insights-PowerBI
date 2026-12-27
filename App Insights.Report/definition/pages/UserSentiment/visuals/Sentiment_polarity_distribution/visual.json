@@ -1,0 +1,72 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "Sentiment_polarity_distribution",
+  "position": {
+    "x": 656,
+    "y": 192,
+    "z": 3576,
+    "width": 288,
+    "height": 464,
+    "tabOrder": 3576
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Reviews"
+                    }
+                  },
+                  "Property": "PolarityBand"
+                }
+              },
+              "queryRef": "Reviews.PolarityBand",
+              "active": true,
+              "nativeQueryRef": "PolarityBand"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metrics"
+                    }
+                  },
+                  "Property": "Review Count"
+                }
+              },
+              "queryRef": "Metrics.Review Count",
+              "nativeQueryRef": "Review Count"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Sentiment polarity distribution'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

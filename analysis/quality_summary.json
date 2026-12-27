@@ -1,0 +1,17 @@
+{
+  "raw_app_rows": 10841,
+  "raw_app_columns": 13,
+  "malformed_rows_quarantined": 1,
+  "exact_duplicate_rows_removed": 483,
+  "clean_app_rows": 10357,
+  "unique_categories": 33,
+  "missing_ratings": 1465,
+  "average_rating": 4.187876743139901,
+  "reviews_rows_clean": 29692,
+  "review_sentiment_counts": {
+    "Positive": 19015,
+    "Negative": 6321,
+    "Neutral": 4356
+  },
+  "installs_rating_correlation": 0.05088596249846647
+}

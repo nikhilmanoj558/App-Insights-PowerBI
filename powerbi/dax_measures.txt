@@ -1,0 +1,155 @@
+-- App overview
+App Records =
+COUNTROWS(Apps)
+
+-- App overview
+Distinct Apps =
+DISTINCTCOUNT(Apps[AppKey])
+
+-- App overview
+Rated App Records =
+CALCULATE([App Records], NOT ISBLANK(Apps[Rating]))
+
+-- App overview
+Average Rating =
+AVERAGEX(VALUES(DimApp[AppKey]), CALCULATE(AVERAGE(Apps[Rating])))
+
+-- App overview
+High Rated App Records =
+CALCULATE([App Records], Apps[Rating] >= 4)
+
+-- App overview
+Total Installs =
+SUMX(VALUES(DimApp[AppKey]), CALCULATE(MAX(Apps[Installs])))
+
+-- App overview
+Total Store Reviews =
+SUMX(VALUES(DimApp[AppKey]), CALCULATE(MAX(Apps[Reviews])))
+
+-- App overview
+Average Store Reviews per App =
+AVERAGEX(VALUES(DimApp[AppKey]), CALCULATE(MAX(Apps[Reviews])))
+
+-- App overview
+Average App Size (MB) =
+AVERAGE(Apps[Size_MB])
+
+-- Free vs paid
+Free App Records =
+CALCULATE([App Records], Apps[Type] = "Free")
+
+-- Free vs paid
+Paid App Records =
+CALCULATE([App Records], Apps[Type] = "Paid")
+
+-- Free vs paid
+Free App Share =
+DIVIDE([Free App Records], [App Records])
+
+-- Free vs paid
+Paid App Share =
+DIVIDE([Paid App Records], [App Records])
+
+-- Free vs paid
+Average Rating - Free =
+CALCULATE([Average Rating], Apps[Type] = "Free")
+
+-- Free vs paid
+Average Rating - Paid =
+CALCULATE([Average Rating], Apps[Type] = "Paid")
+
+-- Free vs paid
+Average Reviews by App Type =
+AVERAGEX(VALUES(DimApp[AppKey]), CALCULATE(MAX(Apps[Reviews])))
+
+-- App-level rankings
+App Install Estimate =
+MAX(Apps[Installs])
+
+-- App-level rankings
+App Install Rank =
+RANKX(ALLSELECTED(DimApp[App]), [App Install Estimate], , DESC, DENSE)
+
+-- App-level rankings
+Top 10 App Install Estimate =
+IF([App Install Rank] <= 10, [App Install Estimate])
+
+-- App-level rankings
+Top 10 Install App Rating =
+IF([App Install Rank] <= 10, [Average Rating])
+
+-- App-level rankings
+Top 10 Install App Reviews =
+IF([App Install Rank] <= 10, CALCULATE(MAX(Apps[Reviews])))
+
+-- App-level rankings
+App Rating Rank =
+RANKX(FILTER(ALLSELECTED(DimApp[App]), NOT ISBLANK(CALCULATE([Average Rating]))), CALCULATE([Average Rating]), , DESC, DENSE)
+
+-- App-level rankings
+Top 10 App Rating =
+IF([App Rating Rank] <= 10, [Average Rating])
+
+-- App-level rankings
+Top 10 Rated App Reviews =
+IF([App Rating Rank] <= 10, CALCULATE(MAX(Apps[Reviews])))
+
+-- Category analysis
+Category Install Rank =
+RANKX(ALLSELECTED(DimCategory[Category]), [Total Installs], , DESC, DENSE)
+
+-- Category analysis
+Top 5 Category Installs =
+IF([Category Install Rank] <= 5, [Total Installs])
+
+-- Category analysis
+Category Record Rank =
+RANKX(ALLSELECTED(DimCategory[Category]), [App Records], , DESC, DENSE)
+
+-- Category analysis
+Top 10 Category Records =
+IF([Category Record Rank] <= 10, [App Records])
+
+-- Sentiment
+Review Count =
+COUNTROWS(Reviews)
+
+-- Sentiment
+Positive Review Count =
+CALCULATE([Review Count], Reviews[Sentiment] = "Positive")
+
+-- Sentiment
+Negative Review Count =
+CALCULATE([Review Count], Reviews[Sentiment] = "Negative")
+
+-- Sentiment
+Neutral Review Count =
+CALCULATE([Review Count], Reviews[Sentiment] = "Neutral")
+
+-- Sentiment
+Positive Review % =
+DIVIDE([Positive Review Count], CALCULATE([Review Count], REMOVEFILTERS(Reviews[Sentiment])))
+
+-- Sentiment
+Negative Review % =
+DIVIDE([Negative Review Count], CALCULATE([Review Count], REMOVEFILTERS(Reviews[Sentiment])))
+
+-- Sentiment
+Neutral Review % =
+DIVIDE([Neutral Review Count], CALCULATE([Review Count], REMOVEFILTERS(Reviews[Sentiment])))
+
+-- Sentiment
+Average Sentiment Polarity =
+AVERAGE(Reviews[Sentiment_Polarity])
+
+-- Sentiment
+Average Sentiment Subjectivity =
+AVERAGE(Reviews[Sentiment_Subjectivity])
+
+-- Sentiment
+App Review Count Rank =
+RANKX(ALLSELECTED(DimReviewApp[App]), [Review Count], , DESC, DENSE)
+
+-- Sentiment
+Top 10 App Review Count =
+IF([App Review Count Rank] <= 10, [Review Count])

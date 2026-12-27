@@ -1,0 +1,72 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "Free_versus_paid_app_records",
+  "position": {
+    "x": 936,
+    "y": 232,
+    "z": 4256,
+    "width": 320,
+    "height": 220,
+    "tabOrder": 4256
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Apps"
+                    }
+                  },
+                  "Property": "Type"
+                }
+              },
+              "queryRef": "Apps.Type",
+              "active": true,
+              "nativeQueryRef": "Type"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metrics"
+                    }
+                  },
+                  "Property": "App Records"
+                }
+              },
+              "queryRef": "Metrics.App Records",
+              "nativeQueryRef": "App Records"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Free versus paid app records'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

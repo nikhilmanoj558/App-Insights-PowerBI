@@ -1,0 +1,19 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Apps","DimApp","DimCategory","DimReviewApp","Metrics","Reviews","ProjectRoot"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","DevMode"]
+
+ref table Apps
+ref table DimApp
+ref table DimCategory
+ref table DimReviewApp
+ref table Metrics
+ref table Reviews
+

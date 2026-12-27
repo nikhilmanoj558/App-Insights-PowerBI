@@ -1,0 +1,5 @@
+expression ProjectRoot = "C:/Users/nikhi/Documents/App_Insights_PowerBI" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: afca91d8-0752-4861-a44a-f1c447cc75ab
+
+	annotation PBI_ResultType = Text
+

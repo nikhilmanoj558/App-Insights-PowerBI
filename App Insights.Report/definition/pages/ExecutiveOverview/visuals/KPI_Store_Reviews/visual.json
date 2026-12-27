@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "KPI_Store_Reviews",
+  "position": {
+    "x": 936,
+    "y": 32,
+    "z": 2256,
+    "width": 320,
+    "height": 96,
+    "tabOrder": 2256
+  },
+  "visual": {
+    "visualType": "card",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metrics"
+                    }
+                  },
+                  "Property": "Total Store Reviews"
+                }
+              },
+              "queryRef": "Metrics.Total Store Reviews",
+              "nativeQueryRef": "Total Store Reviews"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Store reviews'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

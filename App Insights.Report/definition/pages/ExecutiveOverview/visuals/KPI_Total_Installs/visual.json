@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "KPI_Total_Installs",
+  "position": {
+    "x": 632,
+    "y": 32,
+    "z": 1952,
+    "width": 292,
+    "height": 96,
+    "tabOrder": 1952
+  },
+  "visual": {
+    "visualType": "card",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metrics"
+                    }
+                  },
+                  "Property": "Total Installs"
+                }
+              },
+              "queryRef": "Metrics.Total Installs",
+              "nativeQueryRef": "Total Installs"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Total installs'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

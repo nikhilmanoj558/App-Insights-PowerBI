@@ -1,0 +1,27 @@
+table DimApp
+	lineageTag: 7ffb612a-fc0a-40fc-a160-cdf82be36266
+
+	column App
+		dataType: string
+		lineageTag: 9d135ff4-fcc5-4cd8-8760-926fedc90f15
+		summarizeBy: none
+		sourceColumn: App
+
+	column AppKey
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 4115cbb4-7168-4504-ac8d-da0f54a7b353
+		summarizeBy: none
+		sourceColumn: AppKey
+
+	partition Import = m
+		mode: import
+		source =
+				let
+				    AppsOnly = Table.SelectColumns(Apps, {"App", "AppKey"}),
+				    Grouped = Table.Group(AppsOnly, {"AppKey"}, {{"App", each List.Min([App]), type text}}),
+				    Sorted = Table.Sort(Grouped, {{"App", Order.Ascending}})
+				in
+				    Sorted
+

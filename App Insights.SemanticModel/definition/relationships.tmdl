@@ -1,0 +1,12 @@
+relationship 7ab5535b-ced5-5eda-b719-a0cf64778d59
+	fromColumn: Apps.AppKey
+	toColumn: DimApp.AppKey
+
+relationship 8ed6ab53-ebde-56df-86c7-89ad5c0bd2e4
+	fromColumn: Reviews.AppKey
+	toColumn: DimReviewApp.AppKey
+
+relationship 2962ec18-cfa9-50e6-b800-fe21585ebdee
+	fromColumn: Apps.Category
+	toColumn: DimCategory.Category
+

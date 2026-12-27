@@ -1,0 +1,136 @@
+table Apps
+	lineageTag: b33c2529-c3de-4f48-a4e6-3028b81b0a4a
+
+	column App
+		dataType: string
+		isHidden
+		lineageTag: 7637c9b2-ee6e-4d4b-a6c5-d84fc076d73c
+		summarizeBy: none
+		sourceColumn: App
+
+	column AppKey
+		dataType: string
+		isHidden
+		lineageTag: d2b91d3d-1041-4f3c-acb0-62304c52d521
+		summarizeBy: none
+		sourceColumn: AppKey
+
+	column Category
+		dataType: string
+		lineageTag: 4d8e06b6-1881-49f4-a7c5-3092d4a0c150
+		summarizeBy: none
+		sourceColumn: Category
+
+	column Rating
+		dataType: double
+		lineageTag: ef988df7-8d16-4772-81fc-1cdb269b4237
+		summarizeBy: none
+		sourceColumn: Rating
+
+	column Reviews
+		dataType: int64
+		lineageTag: 9c1cb34f-1cee-4515-8b69-1e2be8cd07e3
+		summarizeBy: none
+		sourceColumn: Reviews
+
+	column Size
+		dataType: string
+		isHidden
+		lineageTag: 163ad2be-3cad-4064-b6a4-fa34f636bfef
+		summarizeBy: none
+		sourceColumn: Size
+
+	column Installs
+		dataType: int64
+		lineageTag: 1af17be9-6564-4f22-9b78-028bd54b09da
+		summarizeBy: none
+		sourceColumn: Installs
+
+	column Type
+		dataType: string
+		lineageTag: 12bfb6f9-a58e-4dbc-bc13-1722ba17af1a
+		summarizeBy: none
+		sourceColumn: Type
+
+	column Price
+		dataType: double
+		lineageTag: 53f55c7e-fefa-406e-927e-335194c66a58
+		summarizeBy: none
+		sourceColumn: Price
+
+	column 'Content Rating'
+		dataType: string
+		lineageTag: 37524da8-82e4-4796-b5c5-21cc08893ded
+		summarizeBy: none
+		sourceColumn: Content Rating
+
+	column Genres
+		dataType: string
+		isHidden
+		lineageTag: 403eb5a6-aacd-4204-9d53-19bbcf5bf518
+		summarizeBy: none
+		sourceColumn: Genres
+
+	column 'Last Updated'
+		dataType: dateTime
+		isHidden
+		lineageTag: 6fe2c405-17fd-4d2a-a767-28d954e6c387
+		summarizeBy: none
+		sourceColumn: Last Updated
+
+	column 'Current Ver'
+		dataType: string
+		isHidden
+		lineageTag: 73dee751-13f7-457b-ab5a-1bbf0d44bff9
+		summarizeBy: none
+		sourceColumn: Current Ver
+
+	column 'Android Ver'
+		dataType: string
+		isHidden
+		lineageTag: c0025b1e-254f-44ab-a277-e2707e61004e
+		summarizeBy: none
+		sourceColumn: Android Ver
+
+	column Size_MB
+		dataType: double
+		lineageTag: a1f45684-600d-4211-b169-d2a05e0b7554
+		summarizeBy: none
+		sourceColumn: Size_MB
+
+	column AppRecordID
+		dataType: int64
+		isHidden
+		lineageTag: 74506167-3fcf-443d-a09a-11fc2be52981
+		summarizeBy: none
+		sourceColumn: AppRecordID
+
+	column RatingBand
+		dataType: string
+		lineageTag: 6086fe69-9c12-4951-99cb-9c897ac507a0
+		summarizeBy: none
+		sourceColumn: RatingBand
+		sortByColumn: RatingBandSort
+
+	column RatingBandSort
+		dataType: int64
+		isHidden
+		lineageTag: e7d5a215-bd1a-449d-bd9c-26e4cf866be6
+		summarizeBy: none
+		sourceColumn: RatingBandSort
+
+	partition Import = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "/data/processed/googleplaystore_clean.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"App", type text}, {"Category", type text}, {"Rating", type number}, {"Reviews", Int64.Type}, {"Size", type text}, {"Installs", Int64.Type}, {"Type", type text}, {"Price", type number}, {"Content Rating", type text}, {"Genres", type text}, {"Last Updated", type date}, {"Current Ver", type text}, {"Android Ver", type text}, {"Size_MB", type number}}, "en-US"),
+				    NormalizedType = Table.TransformColumns(Types, {{"Type", each if _ = null or Text.Trim(_) = "" then "Unknown" else Text.Proper(Text.Trim(_)), type text}}),
+				    AppKey = Table.AddColumn(NormalizedType, "AppKey", each Text.Upper(Text.Trim([App])), type text),
+				    AppRecordID = Table.AddIndexColumn(AppKey, "AppRecordID", 1, 1, Int64.Type),
+				    RatingBand = Table.AddColumn(AppRecordID, "RatingBand", each if [Rating] = null then "Unrated" else if [Rating] = 5 then "5.0" else Text.From(Number.RoundDown([Rating])) & ".0 to " & Text.From(Number.RoundDown([Rating])) & ".9", type text),
+				    RatingBandSort = Table.AddColumn(RatingBand, "RatingBandSort", each if [Rating] = null then 0 else Number.RoundDown([Rating]), Int64.Type)
+				in
+				    RatingBandSort
+

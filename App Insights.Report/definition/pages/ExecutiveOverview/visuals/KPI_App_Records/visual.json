@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "KPI_App_Records",
+  "position": {
+    "x": 24,
+    "y": 32,
+    "z": 1344,
+    "width": 292,
+    "height": 96,
+    "tabOrder": 1344
+  },
+  "visual": {
+    "visualType": "card",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metrics"
+                    }
+                  },
+                  "Property": "App Records"
+                }
+              },
+              "queryRef": "Metrics.App Records",
+              "nativeQueryRef": "App Records"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'App records'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

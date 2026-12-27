@@ -1,0 +1,101 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "Price_vs_Rating",
+  "position": {
+    "x": 640,
+    "y": 352,
+    "z": 5160,
+    "height": 320,
+    "width": 616,
+    "tabOrder": 5160
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Apps"
+                    }
+                  },
+                  "Property": "AppRecordID"
+                }
+              },
+              "queryRef": "Apps.AppRecordID",
+              "nativeQueryRef": "AppRecordID",
+              "active": true
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Apps"
+                        }
+                      },
+                      "Property": "Price"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Average(Apps.Price)",
+              "nativeQueryRef": "Average of Price",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Apps"
+                        }
+                      },
+                      "Property": "Rating"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Average(Apps.Rating)",
+              "nativeQueryRef": "Average of Rating"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Price versus rating | one point per app record'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

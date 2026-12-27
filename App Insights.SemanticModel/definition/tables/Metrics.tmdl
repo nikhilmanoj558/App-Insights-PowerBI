@@ -1,0 +1,209 @@
+table Metrics
+	lineageTag: c9bc95e0-026b-4ce0-85dc-d3bdc3063445
+
+	measure 'App Records' = COUNTROWS(Apps)
+		formatString: #,0
+		displayFolder: App overview
+		lineageTag: 61e44aff-9a12-410b-9447-ef6cd119925c
+
+	measure 'Distinct Apps' = DISTINCTCOUNT(Apps[AppKey])
+		formatString: #,0
+		displayFolder: App overview
+		lineageTag: 7e5e364a-f7ae-466a-947f-73d506226a64
+
+	measure 'Rated App Records' = CALCULATE([App Records], NOT ISBLANK(Apps[Rating]))
+		formatString: #,0
+		displayFolder: App overview
+		lineageTag: f2971257-a146-4135-87c0-1dc6d3e65aab
+
+	measure 'Average Rating' = AVERAGEX(VALUES(DimApp[AppKey]), CALCULATE(AVERAGE(Apps[Rating])))
+		formatString: 0.00
+		displayFolder: App overview
+		lineageTag: e7b0c747-b75c-48d2-a421-1b46ed1758fc
+
+	measure 'High Rated App Records' = CALCULATE([App Records], Apps[Rating] >= 4)
+		formatString: #,0
+		displayFolder: App overview
+		lineageTag: 617133f1-1d8a-42ab-ae3a-a56c69e92746
+
+	measure 'Total Installs' = SUMX(VALUES(DimApp[AppKey]), CALCULATE(MAX(Apps[Installs])))
+		formatString: #,0
+		displayFolder: App overview
+		lineageTag: 80e75dae-a4fc-4f0c-ab44-251de4bb075f
+
+	measure 'Total Store Reviews' = SUMX(VALUES(DimApp[AppKey]), CALCULATE(MAX(Apps[Reviews])))
+		formatString: #,0
+		displayFolder: App overview
+		lineageTag: 34822514-c74c-4b02-b79d-b2a7489351f2
+
+	measure 'Average Store Reviews per App' = AVERAGEX(VALUES(DimApp[AppKey]), CALCULATE(MAX(Apps[Reviews])))
+		formatString: #,0
+		displayFolder: App overview
+		lineageTag: 1f8c6654-7108-4b1e-95e6-95e4bd2a202e
+
+	measure 'Average App Size (MB)' = AVERAGE(Apps[Size_MB])
+		formatString: 0.0
+		displayFolder: App overview
+		lineageTag: 4c04571b-4a85-4ad0-bef4-9440621b816f
+
+	measure 'Free App Records' = CALCULATE([App Records], Apps[Type] = "Free")
+		formatString: #,0
+		displayFolder: Free vs paid
+		lineageTag: e6f17d6e-79b8-442c-b8b3-e650ead9f49f
+
+	measure 'Paid App Records' = CALCULATE([App Records], Apps[Type] = "Paid")
+		formatString: #,0
+		displayFolder: Free vs paid
+		lineageTag: 99563c2a-48b1-43e6-80a7-b9c6f4d78257
+
+	measure 'Free App Share' = DIVIDE([Free App Records], [App Records])
+		formatString: 0.0%
+		displayFolder: Free vs paid
+		lineageTag: 2bdcc194-409e-4e1a-91be-ff05e7b02628
+
+	measure 'Paid App Share' = DIVIDE([Paid App Records], [App Records])
+		formatString: 0.0%
+		displayFolder: Free vs paid
+		lineageTag: f038e579-7936-453e-938a-19811a6c4aa3
+
+	measure 'Average Rating - Free' = CALCULATE([Average Rating], Apps[Type] = "Free")
+		formatString: 0.00
+		displayFolder: Free vs paid
+		lineageTag: 60c33dc6-761b-4d0d-aee2-f388e38db468
+
+	measure 'Average Rating - Paid' = CALCULATE([Average Rating], Apps[Type] = "Paid")
+		formatString: 0.00
+		displayFolder: Free vs paid
+		lineageTag: 41f7213c-1f8f-452c-aaab-dc42482c4c76
+
+	measure 'Average Reviews by App Type' = AVERAGEX(VALUES(DimApp[AppKey]), CALCULATE(MAX(Apps[Reviews])))
+		formatString: #,0
+		displayFolder: Free vs paid
+		lineageTag: b5c0a6d1-ce4b-4251-b61e-78dfd83faeb1
+
+	measure 'App Install Estimate' = MAX(Apps[Installs])
+		formatString: #,0
+		displayFolder: App-level rankings
+		lineageTag: f0c4ca67-49b8-4923-b925-ef10c3bf4120
+
+	measure 'App Install Rank' = RANKX(ALLSELECTED(DimApp[App]), [App Install Estimate], , DESC, DENSE)
+		formatString: 0
+		displayFolder: App-level rankings
+		lineageTag: fee441e2-5b9f-474a-af6a-16f234e6c04b
+
+	measure 'Top 10 App Install Estimate' = IF([App Install Rank] <= 10, [App Install Estimate])
+		formatString: #,0
+		displayFolder: App-level rankings
+		lineageTag: 785bb23e-3839-4188-b178-f28151689667
+
+	measure 'Top 10 Install App Rating' = IF([App Install Rank] <= 10, [Average Rating])
+		formatString: 0.00
+		displayFolder: App-level rankings
+		lineageTag: f84506b7-439a-4940-8f5b-abd274c9cdf4
+
+	measure 'Top 10 Install App Reviews' = IF([App Install Rank] <= 10, CALCULATE(MAX(Apps[Reviews])))
+		formatString: #,0
+		displayFolder: App-level rankings
+		lineageTag: aa7eefca-22a9-43d4-acad-badc89c90d43
+
+	measure 'App Rating Rank' = RANKX(FILTER(ALLSELECTED(DimApp[App]), NOT ISBLANK(CALCULATE([Average Rating]))), CALCULATE([Average Rating]), , DESC, DENSE)
+		formatString: 0
+		displayFolder: App-level rankings
+		lineageTag: ccfe9ec2-856e-46b4-933e-bad318c484ec
+
+	measure 'Top 10 App Rating' = IF([App Rating Rank] <= 10, [Average Rating])
+		formatString: 0.00
+		displayFolder: App-level rankings
+		lineageTag: 4eb65aba-606a-44be-bfb0-30e02bd44501
+
+	measure 'Top 10 Rated App Reviews' = IF([App Rating Rank] <= 10, CALCULATE(MAX(Apps[Reviews])))
+		formatString: #,0
+		displayFolder: App-level rankings
+		lineageTag: 0a64b7bd-5501-4e2e-a27b-e0646c84770a
+
+	measure 'Category Install Rank' = RANKX(ALLSELECTED(DimCategory[Category]), [Total Installs], , DESC, DENSE)
+		formatString: 0
+		displayFolder: Category analysis
+		lineageTag: c0905ebe-f691-4c5c-b97c-b7d7c28c8841
+
+	measure 'Top 5 Category Installs' = IF([Category Install Rank] <= 5, [Total Installs])
+		formatString: #,0
+		displayFolder: Category analysis
+		lineageTag: c7545a33-5f29-46a3-af76-c504e37a3de7
+
+	measure 'Category Record Rank' = RANKX(ALLSELECTED(DimCategory[Category]), [App Records], , DESC, DENSE)
+		formatString: 0
+		displayFolder: Category analysis
+		lineageTag: 285666b6-a4bb-4ce1-a077-27b147f09476
+
+	measure 'Top 10 Category Records' = IF([Category Record Rank] <= 10, [App Records])
+		formatString: #,0
+		displayFolder: Category analysis
+		lineageTag: 2fa4e337-161a-45ab-99a6-7d46fecdd831
+
+	measure 'Review Count' = COUNTROWS(Reviews)
+		formatString: #,0
+		displayFolder: Sentiment
+		lineageTag: f05d0b89-ba60-4fb7-9cfb-7b5b97444045
+
+	measure 'Positive Review Count' = CALCULATE([Review Count], Reviews[Sentiment] = "Positive")
+		formatString: #,0
+		displayFolder: Sentiment
+		lineageTag: 9fc364df-1335-49d7-8ec1-1084dc4a1562
+
+	measure 'Negative Review Count' = CALCULATE([Review Count], Reviews[Sentiment] = "Negative")
+		formatString: #,0
+		displayFolder: Sentiment
+		lineageTag: 86247f7a-8243-422e-b358-855c528e1acd
+
+	measure 'Neutral Review Count' = CALCULATE([Review Count], Reviews[Sentiment] = "Neutral")
+		formatString: #,0
+		displayFolder: Sentiment
+		lineageTag: a1571e55-f044-4d2c-b2c6-6dfe1b75edf4
+
+	measure 'Positive Review %' = DIVIDE([Positive Review Count], CALCULATE([Review Count], REMOVEFILTERS(Reviews[Sentiment])))
+		formatString: 0.0%
+		displayFolder: Sentiment
+		lineageTag: 2f7c1caf-bfbe-4ea6-afea-7e2f96caf0bc
+
+	measure 'Negative Review %' = DIVIDE([Negative Review Count], CALCULATE([Review Count], REMOVEFILTERS(Reviews[Sentiment])))
+		formatString: 0.0%
+		displayFolder: Sentiment
+		lineageTag: 2515bc66-2623-4a09-bda2-857dfd0015d2
+
+	measure 'Neutral Review %' = DIVIDE([Neutral Review Count], CALCULATE([Review Count], REMOVEFILTERS(Reviews[Sentiment])))
+		formatString: 0.0%
+		displayFolder: Sentiment
+		lineageTag: f75f2132-12b1-4a67-83de-c951c11ec744
+
+	measure 'Average Sentiment Polarity' = AVERAGE(Reviews[Sentiment_Polarity])
+		formatString: 0.00
+		displayFolder: Sentiment
+		lineageTag: 750abd88-7dbc-46a4-b88c-f7b35e526786
+
+	measure 'Average Sentiment Subjectivity' = AVERAGE(Reviews[Sentiment_Subjectivity])
+		formatString: 0.00
+		displayFolder: Sentiment
+		lineageTag: 7ddd75ef-964e-4af1-87ad-d30356b1138c
+
+	measure 'App Review Count Rank' = RANKX(ALLSELECTED(DimReviewApp[App]), [Review Count], , DESC, DENSE)
+		formatString: 0
+		displayFolder: Sentiment
+		lineageTag: e0ee4727-6bc0-4555-a6c8-cd9e81fbf2c3
+
+	measure 'Top 10 App Review Count' = IF([App Review Count Rank] <= 10, [Review Count])
+		formatString: #,0
+		displayFolder: Sentiment
+		lineageTag: 6f966edd-ce31-4021-b5db-c4b87901d4e1
+
+	column MeasureTable
+		dataType: string
+		isHidden
+		lineageTag: 6edc9d71-7ae2-403e-a616-5eee6d69a81e
+		summarizeBy: none
+		sourceColumn: MeasureTable
+
+	partition Import = m
+		mode: import
+		source = #table(type table [MeasureTable = text], {{"Metrics"}})
+
