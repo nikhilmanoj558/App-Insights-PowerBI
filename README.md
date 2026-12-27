@@ -26,6 +26,20 @@ Values below were recalculated from the cleaned CSVs in this project.
 
 Supplied sentiment labels: **19,015 positive (64.04%)**, **6,321 negative (21.29%)**, and **4,356 neutral (14.67%)**. Shares use all usable review rows as the denominator.
 
+
+## Dashboard Preview
+
+### 1. Executive Overview
+![Executive Overview](screenshots/executive-overview.png)
+
+### 2. Category Intelligence
+![Category Intelligence](screenshots/category-intelligence.png)
+
+### 3. App Performance
+![App Performance](screenshots/app-performance.png)
+
+### 4. User Sentiment
+![User Sentiment](screenshots/user-sentiment.png)
 ## Report pages
 
 1. **Executive Overview** — app record, rating, install, and store-review KPIs; category and rating distributions; free/paid mix; top app names by installs.
